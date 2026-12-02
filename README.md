@@ -6,7 +6,10 @@ never reads credentials. The only network traffic is the local Discord IPC socke
 
 Based on the open-source [agent-presence](https://github.com/xD-Mohamed/agent-presence) (MIT).
 
-## 1) Create your Discord application (one time, 1 minute)
+## 1) Discord application (already set up, only needed if you want your own)
+
+The installer ships with the Application ID of the maintainer's Discord application (`$DefaultApplicationId` in
+`install.ps1`), so nobody has to create anything. To use your own application instead:
 
 1. Open <https://discord.com/developers/applications> and sign in.
 2. **New Application** → give it any name (for example **Presence**) → **Create**.
@@ -20,9 +23,9 @@ Extract the zip, open PowerShell in the extracted folder, then run:
 powershell -ExecutionPolicy Bypass -File .\install.ps1
 ```
 
-It asks for the Application ID, reuses your Node.js if it is 22.18+ (otherwise downloads a checksum-verified
+It does not ask for anything, reuses your Node.js if it is 22.18+ (otherwise downloads a checksum-verified
 private copy, no admin rights, no PATH changes), installs under `%LOCALAPPDATA%\Programs\Presence`,
-adds a per-user login task and starts it. Pass the ID up front with `-ApplicationId 123456789012345678`.
+adds a per-user login task and starts it. Use a different Discord application with `-ApplicationId 123456789012345678`.
 
 Control it later:
 

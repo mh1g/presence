@@ -21,6 +21,9 @@ param(
 )
 
 $DefaultRepo = 'mh1g/presence'
+# Application ID of YOUR Discord application (17-20 digits). It is public, not a secret.
+# When set, the installer never asks for it. Set it to '' to be asked once at install time instead.
+$DefaultApplicationId = '1576206193699852518'
 
 function Test-AgentNodeVersion([string]$Version) {
   if ($Version -notmatch '^v?(\d+)\.(\d+)\.(\d+)$') { return $false }
@@ -181,6 +184,7 @@ function Resolve-AgentApplicationId([string]$Installed,[string[]]$Options,[strin
       if ($saved.id -eq 'presence' -and ($saved.args -contains '--application-id')) { return $null }
     } catch {}
   }
+  if ($DefaultApplicationId -match $pattern) { return $DefaultApplicationId }
   Write-Host ''
   Write-Host 'Presence needs the Application ID of your own Discord app (Discord needs it to accept the activity):'
   Write-Host '  1. Open https://discord.com/developers/applications and sign in'
