@@ -1,0 +1,30 @@
+{
+  "name": "presence",
+  "version": "1.0.0",
+  "description": "Presence: Discord Rich Presence for Codex and Claude Code, private by default.",
+  "type": "module",
+  "bin": {
+    "presence": "src/cli.js"
+  },
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning src/cli.js",
+    "test": "node --disable-warning=ExperimentalWarning --test",
+    "check": "node --check src/cli.js"
+  },
+  "files": [
+    "src",
+    "README.md",
+    "LICENSE",
+    "THIRD_PARTY.md"
+  ],
+  "license": "MIT",
+  "keywords": [
+    "discord",
+    "rich-presence",
+    "codex",
+    "claude-code"
+  ]
+}
